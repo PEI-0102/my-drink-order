@@ -22,8 +22,27 @@ def apply_discount(subtotal):
     return subtotal
 
 
+def delivery_fee(distance_km):
+    """3 公里以內外送費 30 元，超過則 60 元；最遠 10 公里。"""
+    if not isinstance(distance_km, (int, float)):
+        raise ValueError("距離必須是數字")
+    if distance_km <= 0 or distance_km > 10:
+        raise ValueError("距離必須大於 0 且不超過 10 公里")
+    if distance_km <= 3:
+        return 30
+    return 60
+
+
 if __name__ == "__main__":
     subtotal = calc_subtotal(ORDER)
     print(f"飲料小計：{subtotal} 元")
     discounted = apply_discount(subtotal)
     print(f"折扣後金額：{discounted} 元")
+    fee = delivery_fee(2)
+    print(f"外送費：{fee} 元")
+    print(f"應付總額：{discounted + fee} 元")
+
+    try:
+        delivery_fee(-5)
+    except ValueError as error:
+        print(f"輸入檢查：{error}")

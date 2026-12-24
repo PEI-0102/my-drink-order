@@ -17,7 +17,7 @@ def calc_subtotal(order):
 
 def apply_discount(subtotal):
     """滿 200 元打 9 折，未滿則維持原價。"""
-    if subtotal >= DISCOUNT_THRESHOLD:
+    if subtotal < DISCOUNT_THRESHOLD:
         return subtotal * 9 // 10
     return subtotal
 
